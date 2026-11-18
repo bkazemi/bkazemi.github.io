@@ -1534,12 +1534,35 @@
     if (target.type === "about") {
       appendLine(aboutText);
       appendBlankLine();
-      appendHTMLLine(
+      const githubFallback = appendHTMLLine(
         `GitHub: ${buildAnchorHtml("https://github.com/bkazemi", "github.com/bkazemi", true)}`
       );
-      appendHTMLLine(
+      const emailFallback = appendHTMLLine(
         "Email: b &lt;at&gt; kazemi.io"
       );
+      githubFallback.hidden = true;
+      emailFallback.hidden = true;
+      const showFallbacks = () => {
+        githubFallback.hidden = false;
+        emailFallback.hidden = false;
+      };
+      const host = document.createElement("div");
+      host.className = "line verily-pill";
+      outputEl.insertBefore(host, githubFallback);
+      import(toAppPath("/assets/js/verily-embed.js"))
+        .then(({ mountVerilyPills }) => mountVerilyPills(host, toAppPath))
+        .then(() => {
+          if (!host.isConnected) {
+            showFallbacks();
+            return;
+          }
+          githubFallback.remove();
+          emailFallback.remove();
+        })
+        .catch(() => {
+          host.remove();
+          showFallbacks();
+        });
       return { ok: true };
     }
 
