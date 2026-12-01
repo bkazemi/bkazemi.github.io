@@ -117,16 +117,16 @@
         { label: "Project Page", url: "https://github.com/bkazemi/verily", external: true },
       ],
       description:
-        "Verily is a self-hosted verifier for links between something a site controls and something held elsewhere. Neither side can create a link on its own.\n\n" +
-        "Each link has two ends. The near end is something the site is the authority on: one of its user accounts, one of its pages, or the site itself. The far end is an account at another provider or an OpenPGP key, and only its holder can prove it, by signing in to the provider, posting a proof somewhere only they can write, or signing a challenge with the key. A link is recorded only when the site's sign-in covers the near end and the far end has just been proved, in the same session.\n\n" +
-        "The pill above is live: it shows the far end and whether the link is still verified, and opening it shows both ends with how and when each was established. Here the near end is shirkadeh.org itself, since the site has no other users.\n\n" +
-        "Links are unlisted by default. Making one public later takes a fresh proof from the far end, and the far end's holder can remove it from the evidence page at any time, without the site's involvement.",
+        "Verily lets a site's users prove they own an account somewhere else, like a GitHub account, a domain, or an OpenPGP key, and shows the link as a badge anyone can check. Neither side can make the link alone.\n\n" +
+        "On the site's side, the linked thing can be one of its user accounts, one of its pages, or the whole site. The other side can only be proved by whoever holds it: they sign in to the service, post a proof somewhere only they can write, or sign a challenge with the key. Verily records a link only when the site's sign-in covers its side and the other side has just been proved, in the same session.\n\n" +
+        "The pill above is live. It shows the other end of the link and whether it's still verified, and if you open it you'll see both ends and how and when each one was verified. This site has no other users, so its end of the link is shirkadeh.org itself.\n\n" +
+        "Links start out unlisted. Making one public later takes a fresh proof from the other side, and whoever holds that side can remove the link from its evidence page at any time without asking the site.",
     },
     kabobagool: {
       name: "kabobagool",
       routePath: "/projects/kabobagool",
       padCatOutput: true,
-      description: "A prediction market arbitrage bot for Polymarket and Kalshi, supporting same-market and cross-exchange strategies with multi-market orchestration.",
+      description: "An arbitrage bot for the Polymarket and Kalshi prediction markets. It trades price gaps within a single market or between the two exchanges, and can run across many markets at once.",
       linkBar: [
         { label: "Project Page", url: "https://github.com/bkazemi/kabobagool", external: true },
       ],
@@ -145,7 +145,7 @@
       name: "fodder",
       routePath: "/projects/fodder",
       padCatOutput: true,
-      description: "A small Go program that uses OCR to recognize usernames in video game streams. A work in progress, written while learning Go.",
+      description: "A small Go program that uses OCR to pick out usernames in video game streams. Written while learning Go, and still unfinished.",
       linkBar: [
         { label: "Project Page", url: "https://github.com/bkazemi/fodder", external: true },
       ],
@@ -166,9 +166,9 @@
         { label: "View Manpage", url: "https://github.com/bkazemi/trop/blob/master/trop.1", external: true },
       ],
       description:
-        "trop is a shell script designed to make interaction with transmission-remote easier.\n\n" +
-        "It features options to get information about tr-remote torrents by seeding torrents or by a specific set of tracker URLs. This project aims to provide information from transmission-remote to the user in a clean way, and make doing common tasks more automatic, interchangeably through command-line or scripts.\n\n" +
-        "The code is written to be as POSIX compliant as possible.",
+        "trop is a shell script that makes transmission-remote easier to use.\n\n" +
+        "It can show information for just the seeding torrents, or for torrents on a given set of tracker URLs. It cleans up transmission-remote's output and automates common tasks, and works the same from the command line or inside scripts.\n\n" +
+        "The code is as POSIX compliant as possible.",
     },
     gopoker: {
       name: "gopoker",
@@ -194,7 +194,7 @@
         "█▎▐▋▐█████▍█▍▐▊▐▌▕█▕██▌ █▇▇▊▕█▏\n" +
         "▝▜█▋▐█████▌█▇█▘▝█▇▛▕█▝█▖▀▇▆▎▕█▏\n" +
         "▗▆█▘ ▝▜▜▛▘ █▍",
-      description: "A poker game made in golang.",
+      description: "A poker game written in Go.",
       linkBar: [
         { label: "Project Page", url: "https://github.com/bkazemi/gopoker", external: true },
         { label: "Try It Out", url: "https://poker.shirkadeh.org", external: true },
@@ -207,8 +207,8 @@
       padBeforeLinkBar: true,
       description:
         "A subjectful scripting language.\n\n" +
-        "Shakar is a work-in-progress general-purpose scripting language. It targets boilerplate like repeated variable names, defensive null checks, and verbose read-transform-write cycles. Its core idea is subjectful flow, where the language tracks what you're operating on so you don't have to repeat it. Chains, guards, fan-outs, and apply-assign all share a single implicit-subject model that keeps code compact without hiding control flow.\n\n" +
-        "The source of truth for the language is the design notes. It describes the grammar, implicit subject rules for ., and the rest of the semantics in detail.",
+        "Shakar is a general-purpose scripting language, still in progress. It cuts boilerplate like repeated variable names, defensive null checks, and long read-transform-write cycles. The main idea is subjectful flow: the language keeps track of the value you're working on, so you don't have to keep naming it. Chains, guards, fan-outs, and apply-assign all use the same implicit-subject model, so code stays short and the control flow stays visible.\n\n" +
+        "The design notes are the reference for the language. They cover the grammar, the implicit-subject rules for ., and the rest of the semantics in detail.",
       linkBar: [
         { label: "Playground", url: "/shakar", external: false },
         {
