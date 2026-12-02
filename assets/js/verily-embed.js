@@ -1,8 +1,8 @@
 // The published @bkazemi/verily browser script. The integrity hash makes the browser
 // refuse anything the CDN serves other than exactly this release; upgrading means
 // changing both lines.
-const ASSET_URL = "https://cdn.jsdelivr.net/npm/@bkazemi/verily@0.10.0/dist/verily.js";
-const ASSET_INTEGRITY = "sha384-C7+4dYzgrZ9NNUwuDqxb/n1QS0uBt//5u2z6QEue7VA5bZ+nvh53jd57p6bsjDdt";
+const ASSET_URL = "https://cdn.jsdelivr.net/npm/@bkazemi/verily@0.11.2/dist/verily.js";
+const ASSET_INTEGRITY = "sha384-/qXdP5maMeer/1DkboAYuv8WPelicKNfLHH+SCNSFbYFXaKGh6xPPLHU9EGYouz4";
 
 let assetReady;
 
