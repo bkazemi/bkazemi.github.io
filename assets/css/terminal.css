@@ -137,6 +137,12 @@ body {
   min-height: 28px;
 }
 
+.earworm-player {
+  margin-bottom: 0.8em;
+  /* The collapsed player's height, held from the start so it pushes nothing down. */
+  min-height: 47px;
+}
+
 .backgammon-board {
   width: fit-content;
   max-width: 100%;

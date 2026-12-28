@@ -13,6 +13,7 @@ PAGES = {
     "about/index.html": "about",
     "projects/index.html": "projects",
     "projects/bkgammon/index.html": "bkgammon",
+    "projects/earworm/index.html": "earworm",
     "projects/fodder/index.html": "fodder",
     "projects/gopoker/index.html": "gopoker",
     "projects/kabobagool/index.html": "kabobagool",

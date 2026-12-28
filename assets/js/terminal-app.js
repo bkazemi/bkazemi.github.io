@@ -122,6 +122,18 @@
         "The pill above is live. It shows the other end of the link and whether it's still verified, and if you open it you'll see both ends and how and when each one was verified. This site has no other users, so its end of the link is shirkadeh.org itself.\n\n" +
         "Links start out unlisted. Making one public later takes a fresh proof from the other side, and whoever holds that side can remove the link from its evidence page at any time without asking the site.",
     },
+    earworm: {
+      name: "earworm",
+      routePath: "/projects/earworm",
+      padCatOutput: true,
+      earwormPlayer: true,
+      linkBar: [
+        { label: "Project Page", url: "https://github.com/bkazemi/earworm", external: true },
+      ],
+      description:
+        "earworm lets you share your favorite parts of songs. You pick where each moment starts and ends, then embed the player on your website or share a link to the collection.\n\n" +
+        "The player above is live. Press play to hear the moments I picked.",
+    },
     kabobagool: {
       name: "kabobagool",
       routePath: "/projects/kabobagool",
@@ -985,6 +997,17 @@
     appendLine(art, "ascii-art");
   }
 
+  function appendEarwormPlayer() {
+    const host = document.createElement("div");
+    host.className = "line earworm-player";
+    // The widget mounts itself right after its own script tag.
+    const script = document.createElement("script");
+    script.src = "https://earworm.shirkadeh.org/embed.js";
+    script.onerror = () => host.remove();
+    host.appendChild(script);
+    outputEl.appendChild(host);
+  }
+
   function appendBlankLine() {
     appendHTMLLine("&nbsp;");
   }
@@ -1542,6 +1565,7 @@
       );
       githubFallback.hidden = true;
       emailFallback.hidden = true;
+      emailFallback.style.marginBottom = "0.8em";
       const showFallbacks = () => {
         githubFallback.hidden = false;
         emailFallback.hidden = false;
@@ -1563,6 +1587,7 @@
           host.remove();
           showFallbacks();
         });
+      appendEarwormPlayer();
       return { ok: true };
     }
 
@@ -1607,6 +1632,10 @@
         import(toAppPath("/assets/js/verily-embed.js"))
           .then(({ mountVerilyPills }) => mountVerilyPills(host, toAppPath))
           .catch(() => host.remove());
+      }
+
+      if (project.earwormPlayer) {
+        appendEarwormPlayer();
       }
 
       const paragraphs = project.description.split("\n\n");
@@ -3004,7 +3033,7 @@
     }
 
     const target = event.target;
-    if (target instanceof HTMLElement && target.closest("a,button,input,textarea,label,verily-badge,.verily-pill")) {
+    if (target instanceof HTMLElement && target.closest("a,button,input,textarea,label,verily-badge,.verily-pill,.earworm-player")) {
       return;
     }
 

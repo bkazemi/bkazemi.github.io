@@ -24,6 +24,12 @@ python3 scripts/generate-pages.py --check
 The legacy redirects in `sw/` and the standalone Shakar playground are maintained
 separately.
 
+## Earworm player
+
+The Earworm project page and `about` embed the player from the Cloudflare Worker at
+`https://earworm.shirkadeh.org/`, which is also the collection page. The songs
+live in the Worker's KV, so changing them needs no change here.
+
 ## Verily pill
 
 The Verily project page loads the published `@bkazemi/verily` browser script from
